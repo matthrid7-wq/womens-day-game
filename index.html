@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Preeti's Honesty Test 😏</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+font-family:'Trebuchet MS',sans-serif;
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#fcd5ce);
+background-size:400% 400%;
+animation:bgmove 14s ease infinite;
+overflow:hidden;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+background:rgba(255,255,255,0.95);
+width:92%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+text-align:center;
+position:relative;
+}
+
+h1{color:#ff4d6d;}
+
+.question{font-size:18px;margin-bottom:25px;min-height:70px;}
+
+.buttonArea{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+
+button{
+width:130px;
+height:130px;
+border-radius:50%;
+border:none;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:16px;
+font-size:14px;
+box-shadow:0 10px 22px rgba(0,0,0,0.15);
+}
+
+.optionA{background:#ff8fab;color:white;position:relative;}
+.optionB{background:#ff4d6d;color:white;}
+
+.message{margin-top:15px;font-weight:bold;color:#444;}
+
+.float{position:absolute;animation:floatUp 6s linear infinite;}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:0}
+40%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💌 Preeti's Honesty Test</h1>
+
+<div class="question" id="question">
+Preeti, ready for a tiny honesty test? 😏
+</div>
+
+<div id="buttons" class="buttonArea">
+<button class="optionB" onclick="startGame()">Start</button>
+</div>
+
+<div class="message" id="message"></div>
+
+</div>
+
+<script>
+
+let step=0
+let speedFactor=1
+
+const goodMessages=[
+"Nice answer Preeti 😌",
+"Excellent choice.",
+"That was the correct answer.",
+"You’re making this test too easy 😏",
+"I like that honesty.",
+"Careful… I might start liking these answers."
+]
+
+const failMessages=[
+"Nice try Preeti… but that button disagrees.",
+"Denied. Try again 😏",
+"That option escaped.",
+"Physics prevented that decision.",
+"That button has commitment issues."
+]
+
+const questions=[
+{q:"Do you think I’m a little cute?",a:"No 🙈",b:"Yes, obviously 😌"},
+{q:"Would you go on a date with me?",a:"No, never 😅",b:"Sure, why not 😏"},
+{q:"Be honest… do you like talking to me?",a:"Not really 😬",b:"Yes, a lot actually 😊"},
+{q:"What do you think about me?",a:"Nothing special 🤷",b:"Pretty interesting person 😏"},
+{q:"Should we hang out sometime?",a:"No way 🚫",b:"Yes, let’s plan it 😄"},
+{q:"Am I your favorite person today?",a:"Nope 😆",b:"Yes, of course ❤️"},
+{q:"If I asked you for coffee, you would…",a:"Ignore the message 📵",b:"Say yes ☕😌"},
+{q:"Do I make you smile sometimes?",a:"Never 😐",b:"Yes, actually 😄"}
+]
+
+function randomItem(arr){
+return arr[Math.floor(Math.random()*arr.length)]
+}
+
+function startGame(){
+loadQuestion()
+}
+
+function loadQuestion(){
+
+document.getElementById("message").innerHTML=""
+
+if(step>=questions.length){
+
+document.getElementById("question").innerHTML="😏 So Preeti… when is our date?"
+
+document.getElementById("buttons").innerHTML=
+"<button class='optionB' onclick='celebrate()'>Pick me up tonight ❤️</button>"
+
+return
+}
+
+let q=questions[step]
+
+document.getElementById("question").innerHTML=q.q
+
+document.getElementById("buttons").innerHTML=`
+<div class="buttonArea">
+<button class="optionA" id="escape">${q.a}</button>
+<button class="optionB" onclick="choose()">${q.b}</button>
+</div>
+`
+
+escapeButton()
+
+step++
+speedFactor+=0.4
+}
+
+function choose(){
+document.getElementById("message").innerHTML=randomItem(goodMessages)
+setTimeout(loadQuestion,800)
+}
+
+function escapeButton(){
+
+let btn=document.getElementById("escape")
+
+btn.onmouseover=function(){
+
+let range=160*speedFactor
+let x=Math.random()*range-range/2
+let y=Math.random()*range-range/2
+
+btn.style.transform=`translate(${x}px,${y}px)`
+
+document.getElementById("message").innerHTML=randomItem(failMessages)
+}
+}
+
+function celebrate(){
+
+for(let i=0;i<70;i++){
+
+let heart=document.createElement("div")
+
+heart.className="float"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*20+18)+"px"
+heart.style.animationDuration=(Math.random()*4+4)+"s"
+
+document.body.appendChild(heart)
+}
+
+document.getElementById("message").innerHTML="Looks like we have a date, Preeti 😉"
+}
+
+</script>
+</body>
+</html>
